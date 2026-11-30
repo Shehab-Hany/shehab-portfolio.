@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شهاب هاني | مصمم جرافيك ومونتير وصانع محتوى AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-panel: #080b14;
+      --bg-card: #060912;
+      --accent-blue: #003CFF;
+      --accent-blue-hover: #1a52ff;
+      --accent-blue-soft: rgba(0, 60, 255, 0.16);
+      --accent-blue-border: rgba(0, 60, 255, 0.55);
+      --text-white: #FFFFFF;
+      --text-muted: #B8C4E0;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 60, 255, 0.22), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(0, 60, 255, 0.16), transparent 45%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 14px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* 3-line Hamburger Button */
+    .hamburger-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-black);
+      border: 1px solid var(--accent-blue-border);
+      color: var(--text-white);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hamburger-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      transform: scale(1.04);
+    }
+
+    .hamburger-line {
+      width: 20px;
+      height: 2.5px;
+      background: var(--text-white);
+      border-radius: 999px;
+      transition: transform 0.25s ease;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      box-shadow: 0 0 12px var(--accent-blue);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: var(--text-white);
+      border-color: var(--accent-blue);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-black);
+      color: var(--text-white);
+      border-color: var(--accent-blue-border);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+    }
+
+    .btn-danger {
+      background: var(--bg-black);
+      color: #ff6b81;
+      border-color: rgba(255, 107, 129, 0.45);
+    }
+
+    .btn-danger:hover {
+      background: rgba(255, 107, 129, 0.14);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* Animated 3-Line Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: -390px;
+      width: 100%;
+      max-width: 375px;
+      height: 100vh;
+      background: var(--bg-black);
+      border-left: 2px solid var(--accent-blue);
+      z-index: 130;
+      padding: 24px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: -12px 0 40px rgba(0, 60, 255, 0.25);
+      transition: right 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-panel.open {
+      right: 0;
+    }
+
+    .drawer-anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.38s ease, transform 0.38s ease;
+    }
+
+    .drawer-panel.open .drawer-anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .drawer-panel.open .drawer-anim-item:nth-child(1) { transition-delay: 0.06s; }
+    .drawer-panel.open .drawer-anim-item:nth-child(2) { transition-delay: 0.12s; }
+    .drawer-panel.open .drawer-anim-item:nth-child(3) { transition-delay: 0.18s; }
+    .drawer-panel.open .drawer-anim-item:nth-child(4) { transition-delay: 0.24s; }
+    .drawer-panel.open .drawer-anim-item:nth-child(5) { transition-delay: 0.30s; }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+    }
+
+    .drawer-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .close-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-panel);
+      color: var(--text-white);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-icon-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .drawer-note-box {
+      background: var(--accent-blue-soft);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.92rem;
+      color: var(--text-white);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-link {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-panel);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .drawer-link:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      transform: translateX(-4px);
+    }
+
+    .drawer-custom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-custom-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .drawer-custom-card h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text-white);
+    }
+
+    .drawer-custom-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .drawer-custom-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #6b93ff;
+    }
+
+    .drawer-custom-link:hover {
+      color: var(--text-white);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 54px 0 42px;
+    }
+
+    .hero-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: 20px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-frame {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      border: 2px solid var(--accent-blue);
+      background: var(--bg-black);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(0, 60, 255, 0.35);
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-initials {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text-white);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-blue-soft);
+      border: 1px solid var(--accent-blue-border);
+      color: var(--text-white);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-name {
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text-white);
+    }
+
+    .hero-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #6b93ff;
+      margin-top: 4px;
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+      max-width: 660px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-side-box {
+      background: var(--bg-black);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .side-stat {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+
+    .side-stat:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .side-stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .side-stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 44px 0;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: #6b93ff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.6vw, 2rem);
+      font-weight: 900;
+      color: var(--text-white);
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    /* Services 3 Compact Squares */
+    .services-squares-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .service-square-card {
+      width: 168px;
+      height: 168px;
+      background: var(--bg-panel);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.24s ease, background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .service-square-card:hover {
+      transform: translateY(-5px);
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      box-shadow: 0 12px 28px rgba(0, 60, 255, 0.28);
+    }
+
+    .service-icon-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--accent-blue);
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+    }
+
+    .service-square-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1.35;
+    }
+
+    /* Portfolio Filter & Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-white);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-blue);
+    }
+
+    .project-thumb {
+      height: 185px;
+      background: var(--bg-black);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-thumb-placeholder {
+      padding: 16px;
+      text-align: center;
+      color: var(--text-white);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .project-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .project-cat {
+      align-self: flex-start;
+      background: var(--accent-blue-soft);
+      border: 1px solid var(--accent-blue-border);
+      color: var(--text-white);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .project-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact & Clean Footer */
+    .contact-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-details p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-black);
+      padding: 22px 0;
+      margin-top: 30px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(5px);
+      z-index: 160;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 60, 255, 0.25);
+      animation: modalPop 0.22s ease;
+    }
+
+    .modal-box.wide {
+      max-width: 820px;
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-black);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-white);
+      font-size: 0.92rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    textarea.form-control {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+
+    .admin-tab-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--bg-black);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active,
+    .admin-tab-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: var(--text-white);
+    }
+
+    .admin-pane {
+      display: none;
+    }
+
+    .admin-pane.active {
+      display: block;
+    }
+
+    .admin-list-item {
+      background: var(--bg-black);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-list-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-white);
+    }
+
+    .admin-list-info span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .admin-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 220;
+      background: var(--accent-blue);
+      color: var(--text-white);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 28px rgba(0, 60, 255, 0.4);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .service-square-card {
+        width: calc(50% - 9px);
+        height: 152px;
+      }
+      .topbar-actions .btn-outline {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <button type="button" id="menuToggleBtn" class="hamburger-btn" aria-label="فتح القائمة الجانبية">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+        <a href="#top" class="brand-title">
+          <span class="brand-dot"></span>
+          <span id="headerBrandName">شهاب هاني</span>
+        </a>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="#portfolio" class="btn btn-outline btn-sm">معرض الأعمال</a>
+        <button type="button" id="openEmailTopBtn" class="btn btn-primary btn-sm">راسلني عبر البريد</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3-Line Drawer Backdrop & Panel -->
+  <div id="menuBackdrop" class="drawer-backdrop"></div>
+  <aside id="menuDrawer" class="drawer-panel" aria-label="القائمة الجانبية">
+    <div class="drawer-head drawer-anim-item">
+      <h2 id="drawerTitleText" class="drawer-title">قائمة شهاب هاني</h2>
+      <button type="button" id="closeMenuBtn" class="close-icon-btn" aria-label="إغلاق القائمة">✕</button>
+    </div>
+
+    <div class="drawer-anim-item">
+      <p id="drawerIntroText" style="color: var(--text-muted); font-size: 0.92rem;">
+        مصمم جرافيك ومونتير فيديو وصانع محتوى بالذكاء الاصطناعي. متاح للعمل الحر عن بُعد والتقديم في الشركات.
+      </p>
+    </div>
+
+    <div id="drawerNoteBox" class="drawer-note-box drawer-anim-item">
+      جاهز لاستلام المشاريع الجديدة والتعاون مع الشركات والفرق الإبداعية.
+    </div>
+
+    <nav class="drawer-nav drawer-anim-item">
+      <a href="#top" class="drawer-link drawer-nav-item"><span>الرئيسية</span><span>←</span></a>
+      <a href="#services" class="drawer-link drawer-nav-item"><span>خدماتي</span><span>←</span></a>
+      <a href="#portfolio" class="drawer-link drawer-nav-item"><span>معرض الأعمال</span><span>←</span></a>
+      <a href="#contact" class="drawer-link drawer-nav-item"><span>تواصل معي</span><span>←</span></a>
+    </nav>
+
+    <div id="drawerCustomItems" class="drawer-custom-list drawer-anim-item"></div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <div class="profile-row">
+              <div id="heroAvatarBox" class="avatar-frame">
+                <span class="avatar-initials">ش هـ</span>
+              </div>
+              <div>
+                <div id="heroBadgeText" class="hero-badge">متاح للعمل عن بُعد وفي الشركات</div>
+                <h1 id="heroNameText" class="hero-name">شهاب هاني</h1>
+                <div id="heroRoleText" class="hero-role">مصمم جرافيك • مونتير فيديو • خبير تصميم بالذكاء الاصطناعي</div>
+              </div>
+            </div>
+
+            <p id="heroBioText" class="hero-bio">
+              أقدم مختلف أنواع تصاميم الجرافيك والهويات البصرية، ومونتاج وتحرير الفيديو باحترافية، مع توظيف أدوات الذكاء الاصطناعي لإنتاج أفكار بصرية سريعة ومبتكرة تخدم العلامات التجارية والشركات.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#portfolio" class="btn btn-primary">شاهد أعمالي</a>
+              <button type="button" id="openEmailHeroBtn" class="btn btn-outline">راسلني عبر البريد</button>
+              <a id="heroWhatsappLink" href="https://wa.me/201092546097" target="_blank" rel="noopener" class="btn btn-outline">واتساب مباشر</a>
+            </div>
+          </div>
+
+          <div class="hero-side-box">
+            <div class="side-stat">
+              <div class="side-stat-label">التخصصات الأساسية</div>
+              <div class="side-stat-val">جرافيك • مونتاج • AI</div>
+            </div>
+            <div class="side-stat">
+              <div class="side-stat-label">نظام العمل</div>
+              <div class="side-stat-val">من المنزل + متاح للشركات</div>
+            </div>
+            <div class="side-stat">
+              <div class="side-stat-label">رقم التواصل</div>
+              <div id="sidePhoneText" class="side-stat-val">01092546097</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services (3 Compact Squares with Popup Details) -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">الخدمات</span>
+          <h2 class="section-title">خدماتي</h2>
+          <p class="section-sub">اضغط على أي خدمة لعرض تفاصيلها الكاملة.</p>
+        </div>
+        <div id="servicesSquaresContainer" class="services-squares-grid"></div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">الأعمال</span>
+          <h2 class="section-title">معرض الأعمال</h2>
+          <p class="section-sub">مختارات من أعمال الجرافيك والمونتاج والذكاء الاصطناعي.</p>
+        </div>
+
+        <div id="portfolioFilters" class="filter-bar"></div>
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-details">
+            <span class="section-tag">التواصل المباشر</span>
+            <h2 class="section-title">تواصل مع شهاب هاني</h2>
+            <p>الهاتف والواتساب: <strong id="contactPhoneText" style="color:#fff;">01092546097</strong> — البريد الإلكتروني: <strong id="contactEmailDisplay" style="color:#fff;">shehab.hany.design@example.com</strong></p>
+          </div>
+          <div class="contact-actions">
+            <button type="button" id="openEmailContactBtn" class="btn btn-primary">راسلني عبر البريد</button>
+            <a id="contactWhatsappBtn" href="https://wa.me/201092546097" target="_blank" rel="noopener" class="btn btn-outline">تواصل واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div id="footerCopyright">جميع الحقوق محفوظة © <span id="footerYear">2026</span> شهاب هاني</div>
+      <div>مصمم جرافيك ومونتير فيديو وصانع محتوى AI</div>
+    </div>
+  </footer>
+
+  <!-- Service Detail Modal -->
+  <div id="serviceModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="serviceModalTitle">تفاصيل الخدمة</h3>
+        <button type="button" id="closeServiceModalBtn" class="close-icon-btn">✕</button>
+      </div>
+      <div id="serviceModalIcon" class="service-icon-badge" style="margin-bottom: 14px;">✦</div>
+      <p id="serviceModalDesc" style="color: var(--text-muted); font-size: 0.98rem; white-space: pre-line;"></p>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h3 id="projectModalTitle">تفاصيل العمل</h3>
+        <button type="button" id="closeProjectModalBtn" class="close-icon-btn">✕</button>
+      </div>
+      <div id="projectModalMedia" style="margin-bottom: 16px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle); background: #000;"></div>
+      <span id="projectModalCat" class="project-cat"></span>
+      <p id="projectModalDesc" style="color: var(--text-muted); margin-top: 12px; white-space: pre-line;"></p>
+      <div id="projectModalLinkWrap" style="margin-top: 16px;"></div>
+    </div>
+  </div>
+
+  <!-- Email Modal (Also supports secret Admin login: username in Email field, password in Message field) -->
+  <div id="emailModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>المراسلة عبر البريد الإلكتروني</h3>
+        <button type="button" id="closeEmailModalBtn" class="close-icon-btn">✕</button>
+      </div>
+      <form id="emailForm">
+        <div class="form-group">
+          <label class="form-label" for="emailSenderNameInput">الاسم</label>
+          <input type="text" id="emailSenderNameInput" class="form-control" placeholder="اكتب اسمك أو اسم الشركة" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="emailSenderInput">البريد الإلكتروني</label>
+          <input type="text" id="emailSenderInput" class="form-control" placeholder="example@domain.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="emailMessageInput">الرسالة</label>
+          <textarea id="emailMessageInput" class="form-control" placeholder="اكتب تفاصيل مشروعك أو رسالتك هنا..." required></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+          <button type="button" id="cancelEmailModalBtn" class="btn btn-outline">إلغاء</button>
+          <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adminModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h3>لوحة تحكم شهاب هاني</h3>
+        <button type="button" id="closeAdminModalBtn" class="close-icon-btn">✕</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-tab="tab-projects">إدارة الأعمال</button>
+        <button type="button" class="admin-tab-btn" data-tab="tab-profile">البيانات والصورة</button>
+        <button type="button" class="admin-tab-btn" data-tab="tab-services">إدارة الخدمات</button>
+        <button type="button" class="admin-tab-btn" data-tab="tab-drawer">القائمة الجانبية</button>
+        <button type="button" class="admin-tab-btn" data-tab="tab-security">الأمان والنسخ</button>
+      </div>
+
+      <!-- Tab 1: Projects -->
+      <div id="tab-projects" class="admin-pane active">
+        <form id="projectForm">
+          <input type="hidden" id="editProjectId" />
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="projTitleInput">عنوان العمل</label>
+              <input type="text" id="projTitleInput" class="form-control" placeholder="مثال: هوية بصرية متكاملة" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="projCatInput">التصنيف</label>
+              <select id="projCatInput" class="form-control">
+                <option value="جرافيك ديزاين">جرافيك ديزاين</option>
+                <option value="مونتاج فيديو">مونتاج فيديو</option>
+                <option value="ذكاء اصطناعي AI">ذكاء اصطناعي AI</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="projFileInput">رفع صورة من الجهاز (اختياري)</label>
+            <input type="file" id="projFileInput" class="form-control" accept="image/*" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="projImageUrlInput">أو رابط صورة / فيديو خارجي</label>
+              <input type="text" id="projImageUrlInput" class="form-control" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="projExternalLinkInput">رابط مشاهدة المشروع / الفيديو</label>
+              <input type="text" id="projExternalLinkInput" class="form-control" placeholder="https://behance.net/... أو YouTube" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="projDescInput">وصف العمل</label>
+            <textarea id="projDescInput" class="form-control" placeholder="اكتب نبذة مختصرة عن المشروع..."></textarea>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+            <button type="submit" id="saveProjectBtn" class="btn btn-primary">حفظ العمل</button>
+            <button type="button" id="resetProjectFormBtn" class="btn btn-outline">تفريغ الحقول</button>
+          </div>
+        </form>
+
+        <h4 style="margin-bottom: 10px; font-weight: 800;">الأعمال الحالية</h4>
+        <div id="adminProjectsList"></div>
+      </div>
+
+      <!-- Tab 2: Profile & Photo -->
+      <div id="tab-profile" class="admin-pane">
+        <form id="profileForm">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="profNameInput">الاسم</label>
+              <input type="text" id="profNameInput" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profPhoneInput">رقم الهاتف / الواتساب</label>
+              <input type="text" id="profPhoneInput" class="form-control" required />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="profRoleInput">المسمى الوظيفي</label>
+              <input type="text" id="profRoleInput" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profBadgeInput">شارة التوفر</label>
+              <input type="text" id="profBadgeInput" class="form-control" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="profEmailInput">البريد الإلكتروني لاستقبال الرسائل</label>
+            <input type="email" id="profEmailInput" class="form-control" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="profPhotoFileInput">رفع صورتك الشخصية (بجانب الاسم في الواجهة)</label>
+            <input type="file" id="profPhotoFileInput" class="form-control" accept="image/*" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="profBioInput">نبذة تعريفية</label>
+            <textarea id="profBioInput" class="form-control"></textarea>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary">حفظ البيانات</button>
+            <button type="button" id="removeAvatarBtn" class="btn btn-danger">إزالة الصورة الشخصية</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 3: Services Manager -->
+      <div id="tab-services" class="admin-pane">
+        <form id="serviceForm">
+          <input type="hidden" id="editServiceId" />
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="srvTitleInput">اسم الخدمة</label>
+              <input type="text" id="srvTitleInput" class="form-control" placeholder="مثال: موشن جرافيك" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="srvIconInput">الأيقونة (رمز أو إيموجي)</label>
+              <input type="text" id="srvIconInput" class="form-control" placeholder="✦ أو 🎨 أو 🎬 أو 🤖" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="srvDescInput">وصف الخدمة (يظهر في المربع المنبثق)</label>
+            <textarea id="srvDescInput" class="form-control" placeholder="اكتب تفاصيل الخدمة وما تقدمه للعملاء..." required></textarea>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
+            <button type="submit" id="saveServiceBtn" class="btn btn-primary">حفظ الخدمة</button>
+            <button type="button" id="resetServiceFormBtn" class="btn btn-outline">خدمة جديدة</button>
+          </div>
+        </form>
+
+        <h4 style="margin-bottom: 10px; font-weight: 800;">الخدمات الحالية</h4>
+        <div id="adminServicesList"></div>
+      </div>
+
+      <!-- Tab 4: 3-Line Drawer Editor -->
+      <div id="tab-drawer" class="admin-pane">
+        <form id="drawerMetaForm">
+          <div class="form-group">
+            <label class="form-label" for="drwTitleInput">عنوان القائمة الجانبية</label>
+            <input type="text" id="drwTitleInput" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="drwIntroInput">مقدمة القائمة الجانبية</label>
+            <textarea id="drwIntroInput" class="form-control"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="drwNoteInput">ملاحظة أو تنويه بارز داخل القائمة</label>
+            <input type="text" id="drwNoteInput" class="form-control" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-bottom: 20px;">حفظ نصوص القائمة</button>
+        </form>
+
+        <hr style="border-color: var(--border-subtle); margin-bottom: 18px;" />
+
+        <form id="drawerItemForm">
+          <h4 style="margin-bottom: 10px; font-weight: 800;">إضافة عنصر أو رابط جديد داخل صفحة القائمة</h4>
+          <div class="form-group">
+            <label class="form-label" for="drwItemTitleInput">عنوان العنصر</label>
+            <input type="text" id="drwItemTitleInput" class="form-control" placeholder="مثال: قناة يوتيوب أو عرض خاص" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="drwItemTextInput">النص أو الوصف</label>
+            <textarea id="drwItemTextInput" class="form-control" placeholder="اكتب أي كلام أو تفاصيل تحب تظهر في القائمة..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="drwItemUrlInput">رابط خارجي (اختياري)</label>
+            <input type="text" id="drwItemUrlInput" class="form-control" placeholder="https://..." />
+          </div>
+          <button type="submit" class="btn btn-outline" style="margin-bottom: 16px;">إضافة للقائمة</button>
+        </form>
+
+        <div id="adminDrawerItemsList"></div>
+      </div>
+
+      <!-- Tab 5: Security & Backup -->
+      <div id="tab-security" class="admin-pane">
+        <form id="credentialsForm">
+          <h4 style="margin-bottom: 12px; font-weight: 800;">تغيير بيانات الدخول السري للأدمن</h4>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="adminUserInput">اسم المستخدم (يُكتب في خانة البريد)</label>
+              <input type="text" id="adminUserInput" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adminPassInput">كلمة المرور (تُكتب في خانة الرسالة)</label>
+              <input type="text" id="adminPassInput" class="form-control" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-bottom: 22px;">تحديث بيانات الدخول</button>
+        </form>
+
+        <hr style="border-color: var(--border-subtle); margin-bottom: 18px;" />
+
+        <h4 style="margin-bottom: 10px; font-weight: 800;">النسخ الاحتياطي وإعادة الضبط</h4>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" id="exportDataBtn" class="btn btn-outline">تصدير نسخة احتياطية (JSON)</button>
+          <label class="btn btn-outline" style="cursor: pointer;">
+            استيراد نسخة احتياطية
+            <input type="file" id="importDataInput" accept="application/json" style="display: none;" />
+          </label>
+          <button type="button" id="resetDefaultBtn" class="btn btn-danger">استعادة الإعدادات الافتراضية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'shehab_hany_portfolio_v1';
+
+      const DEFAULT_STATE = {
+        auth: {
+          username: 'shehab',
+          password: '123456'
+        },
+        profile: {
+          name: 'شهاب هاني',
+          role: 'مصمم جرافيك • مونتير فيديو • خبير تصميم بالذكاء الاصطناعي',
+          badge: 'متاح للعمل عن بُعد وفي الشركات',
+          bio: 'أقدم مختلف أنواع تصاميم الجرافيك والهويات البصرية، ومونتاج وتحرير الفيديو باحترافية، مع توظيف أدوات الذكاء الاصطناعي لإنتاج أفكار بصرية سريعة ومبتكرة تخدم العلامات التجارية والشركات.',
+          phone: '01092546097',
+          email: 'shehab.hany.design@example.com',
+          avatar: ''
+        },
+        services: [
+          {
+            id: 'srv-graphic',
+            title: 'جرافيك ديزاين',
+            icon: '✦',
+            desc: 'تصميم الهويات البصرية الكاملة، الشعارات، بوسترات السوشيال ميديا، المطبوعات، والبنرات الإعلانية بأسلوب بصري حديث يبرز هوية مشروعك أو شركتك بدقة واحترافية.'
+          },
+          {
+            id: 'srv-video',
+            title: 'مونتاج فيديو',
+            icon: '▶',
+            desc: 'مونتاج وتحرير الفيديوهات الإعلانية، فيديوهات السوشيال ميديا والريلز، ضبط الإيقاع والانتقالات، وتلوين المشاهد وإضافة المؤثرات الصوتية والبصرية المناسبة للجمهور.'
+          },
+          {
+            id: 'srv-ai',
+            title: 'تصميم بالذكاء الاصطناعي',
+            icon: '❖',
+            desc: 'توليد الصور والمشاهد الفنية، ابتكار مفاهيم بصرية وحملات إبداعية، وتطوير سير العمل الإبداعي باستخدام أحدث أدوات الذكاء الاصطناعي مع لمسة فنية بشرية متقنة.'
+          }
+        ],
+        projects: [
+          {
+            id: 'prj-1',
+            title: 'هوية بصرية لبراند حديث',
+            category: 'جرافيك ديزاين',
+            desc: 'تصميم نظام بصري متكامل يعتمد على التباين العالي بين الأسود والأزرق الكهربائي مع تطبيقات سوشيال ميديا وهوية مطبوعة.',
+            image: '',
+            link: ''
+          },
+          {
+            id: 'prj-2',
+            title: 'مونتاج حملة ترويجية سريعة',
+            category: 'مونتاج فيديو',
+            desc: 'تحرير فيديو إعلاني بإيقاع سريع وانتقالات مدروسة ومؤثرات صوتية مخصصة لزيادة التفاعل على منصات التواصل.',
+            image: '',
+            link: ''
+          },
+          {
+            id: 'prj-3',
+            title: 'سلسلة بصرية مولدة بالذكاء الاصطناعي',
+            category: 'ذكاء اصطناعي AI',
+            desc: 'بناء مشاهد فنية وتجريدية بالذكاء الاصطناعي ومعالجتها لتقديم أفكار إبداعية جديدة للعلامات التجارية والشركات.',
+            image: '',
+            link: ''
+          }
+        ],
+        drawer: {
+          title: 'قائمة شهاب هاني',
+          intro: 'مصمم جرافيك ومونتير فيديو وصانع محتوى بالذكاء الاصطناعي. متاح للعمل الحر عن بُعد والتقديم في الشركات.',
+          note: 'جاهز لاستلام المشاريع الجديدة والتعاون مع الشركات والفرق الإبداعية.',
+          items: [
+            {
+              id: 'drw-1',
+              title: 'العمل من المنزل والشركات',
+              text: 'أعمل بمرونة كاملة عن بُعد وأرحب بفرص العمل والانضمام لفرق التصميم والميديا داخل الشركات.',
+              url: ''
+            }
+          ]
+        }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const parsed = JSON.parse(raw);
+          return {
+            auth: { ...DEFAULT_STATE.auth, ...(parsed.auth || {}) },
+            profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+            services: Array.isArray(parsed.services) && parsed.services.length ? parsed.services : DEFAULT_STATE.services,
+            projects: Array.isArray(parsed.projects) ? parsed.projects : DEFAULT_STATE.projects,
+            drawer: {
+              ...DEFAULT_STATE.drawer,
+              ...(parsed.drawer || {}),
+              items: Array.isArray(parsed.drawer?.items) ? parsed.drawer.items : DEFAULT_STATE.drawer.items
+            }
+          };
+        } catch (err) {
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+      }
+
+      let state = loadState();
+      let activeFilter = 'الكل';
+      let tempProjectImage = '';
+      let tempAvatarImage = '';
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('تنبيه: مساحة التخزين ممتلئة، جرب صورة أصغر حجماً');
+        }
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }
+
+      function sanitizePhoneForWa(phone) {
+        const digits = String(phone || '').replace(/\D+/g, '');
+        if (!digits) return '201092546097';
+        if (digits.startsWith('0')) return '2' + digits;
+        return digits;
+      }
+
+      function getInitials(name) {
+        const parts = String(name || 'شهاب هاني').trim().split(/\s+/);
+        if (parts.length === 1) return parts[0].slice(0, 2);
+        return (parts[0][0] || '') + ' ' + (parts[1][0] || '');
+      }
+
+      function readImageAsCompressedDataUrl(file, maxWidth, quality, callback) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            callback(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Render Profile & Contact
+      function renderProfile() {
+        const p = state.profile;
+        document.title = `${p.name} | مصمم جرافيك ومونتير وصانع محتوى AI`;
+        document.getElementById('headerBrandName').textContent = p.name;
+        document.getElementById('heroNameText').textContent = p.name;
+        document.getElementById('heroRoleText').textContent = p.role;
+        document.getElementById('heroBadgeText').textContent = p.badge || 'متاح للعمل';
+        document.getElementById('heroBioText').textContent = p.bio;
+        document.getElementById('sidePhoneText').textContent = p.phone;
+        document.getElementById('contactPhoneText').textContent = p.phone;
+        document.getElementById('contactEmailDisplay').textContent = p.email;
+        document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+        const waUrl = `https://wa.me/${sanitizePhoneForWa(p.phone)}`;
+        document.getElementById('heroWhatsappLink').href = waUrl;
+        document.getElementById('contactWhatsappBtn').href = waUrl;
+
+        const avatarBox = document.getElementById('heroAvatarBox');
+        avatarBox.innerHTML = '';
+        if (p.avatar) {
+          const img = document.createElement('img');
+          img.src = p.avatar;
+          img.alt = p.name;
+          avatarBox.appendChild(img);
+        } else {
+          const span = document.createElement('span');
+          span.className = 'avatar-initials';
+          span.textContent = getInitials(p.name);
+          avatarBox.appendChild(span);
+        }
+      }
+
+      // Render Services (3 Compact Squares)
+      function renderServices() {
+        const container = document.getElementById('servicesSquaresContainer');
+        container.innerHTML = '';
+
+        state.services.forEach((srv) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'service-square-card';
+          card.setAttribute('aria-label', srv.title);
+
+          const iconEl = document.createElement('span');
+          iconEl.className = 'service-icon-badge';
+          iconEl.textContent = srv.icon || '✦';
+
+          const titleEl = document.createElement('span');
+          titleEl.className = 'service-square-name';
+          titleEl.textContent = srv.title;
+
+          card.appendChild(iconEl);
+          card.appendChild(titleEl);
+          card.addEventListener('click', () => openServiceModal(srv));
+          container.appendChild(card);
+        });
+      }
+
+      function openServiceModal(srv) {
+        document.getElementById('serviceModalTitle').textContent = srv.title;
+        document.getElementById('serviceModalIcon').textContent = srv.icon || '✦';
+        document.getElementById('serviceModalDesc').textContent = srv.desc;
+        document.getElementById('serviceModal').classList.add('open');
+      }
+
+      // Render Portfolio
+      function renderFilters() {
+        const filterBar = document.getElementById('portfolioFilters');
+        const categories = ['الكل', 'جرافيك ديزاين', 'مونتاج فيديو', 'ذكاء اصطناعي AI'];
+        state.projects.forEach((p) => {
+          if (p.category && !categories.includes(p.category)) {
+            categories.push(p.category);
+          }
+        });
+
+        filterBar.innerHTML = '';
+        categories.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-btn' + (activeFilter === cat ? ' active' : '');
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeFilter = cat;
+            renderFilters();
+            renderProjects();
+          });
+          filterBar.appendChild(btn);
+        });
+      }
+
+      function renderProjects() {
+        const grid = document.getElementById('projectsGrid');
+        grid.innerHTML = '';
+
+        const filtered = activeFilter === 'الكل'
+          ? state.projects
+          : state.projects.filter((p) => p.category === activeFilter);
+
+        if (!filtered.length) {
+          grid.innerHTML = '<p style="color: var(--text-muted);">لا توجد أعمال في هذا التصنيف حالياً.</p>';
+          return;
+        }
+
+        filtered.forEach((prj) => {
+          const card = document.createElement('article');
+          card.className = 'project-card';
+
+          const thumb = document.createElement('div');
+          thumb.className = 'project-thumb';
+
+          if (prj.image) {
+            const img = document.createElement('img');
+            img.src = prj.image;
+            img.alt = prj.title;
+            thumb.appendChild(img);
+          } else {
+            const ph = document.createElement('div');
+            ph.className = 'project-thumb-placeholder';
+            ph.textContent = prj.title;
+            thumb.appendChild(ph);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'project-body';
+
+          const catSpan = document.createElement('span');
+          catSpan.className = 'project-cat';
+          catSpan.textContent = prj.category || 'عمل إبداعي';
+
+          const titleH3 = document.createElement('h3');
+          titleH3.className = 'project-title';
+          titleH3.textContent = prj.title;
+
+          const descP = document.createElement('p');
+          descP.className = 'project-desc';
+          descP.textContent = prj.desc || 'اضغط لعرض تفاصيل المشروع.';
+
+          body.appendChild(catSpan);
+          body.appendChild(titleH3);
+          body.appendChild(descP);
+
+          card.appendChild(thumb);
+          card.appendChild(body);
+          card.addEventListener('click', () => openProjectModal(prj));
+          grid.appendChild(card);
+        });
+      }
+
+      function openProjectModal(prj) {
+        document.getElementById('projectModalTitle').textContent = prj.title;
+        document.getElementById('projectModalCat').textContent = prj.category || 'عمل إبداعي';
+        document.getElementById('projectModalDesc').textContent = prj.desc || '';
+
+        const mediaBox = document.getElementById('projectModalMedia');
+        mediaBox.innerHTML = '';
+        if (prj.image) {
+          const img = document.createElement('img');
+          img.src = prj.image;
+          img.alt = prj.title;
+          img.style.width = '100%';
+          img.style.maxHeight = '420px';
+          img.style.objectFit = 'contain';
+          img.style.display = 'block';
+          mediaBox.appendChild(img);
+        } else {
+          mediaBox.innerHTML = `<div style="padding: 36px; text-align: center; font-weight: 800; color: #fff;">${prj.title}</div>`;
+        }
+
+        const linkWrap = document.getElementById('projectModalLinkWrap');
+        linkWrap.innerHTML = '';
+        if (prj.link) {
+          const a = document.createElement('a');
+          a.href = prj.link;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'btn btn-primary btn-sm';
+          a.textContent = 'فتح رابط العمل الخارجي ↗';
+          linkWrap.appendChild(a);
+        }
+
+        document.getElementById('projectModal').classList.add('open');
+      }
+
+      // Render 3-Line Drawer
+      function renderDrawer() {
+        document.getElementById('drawerTitleText').textContent = state.drawer.title || 'قائمة شهاب هاني';
+        document.getElementById('drawerIntroText').textContent = state.drawer.intro || '';
+        const noteBox = document.getElementById('drawerNoteBox');
+        if (state.drawer.note) {
+          noteBox.style.display = 'block';
+          noteBox.textContent = state.drawer.note;
+        } else {
+          noteBox.style.display = 'none';
+        }
+
+        const list = document.getElementById('drawerCustomItems');
+        list.innerHTML = '';
+        (state.drawer.items || []).forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'drawer-custom-card';
+
+          const h4 = document.createElement('h4');
+          h4.textContent = item.title;
+          card.appendChild(h4);
+
+          if (item.text) {
+            const p = document.createElement('p');
+            p.textContent = item.text;
+            card.appendChild(p);
+          }
+
+          if (item.url) {
+            const a = document.createElement('a');
+            a.href = item.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'drawer-custom-link';
+            a.textContent = 'زيارة الرابط ↗';
+            card.appendChild(a);
+          }
+
+          list.appendChild(card);
+        });
+      }
+
+      function openDrawer() {
+        document.getElementById('menuDrawer').classList.add('open');
+        document.getElementById('menuBackdrop').classList.add('open');
+      }
+
+      function closeDrawer() {
+        document.getElementById('menuDrawer').classList.remove('open');
+        document.getElementById('menuBackdrop').classList.remove('open');
+      }
+
+      // Email Modal & Secret Admin Login
+      function openEmailModal() {
+        document.getElementById('emailForm').reset();
+        document.getElementById('emailModal').classList.add('open');
+        setTimeout(() => document.getElementById('emailSenderInput').focus(), 60);
+      }
+
+      function closeEmailModal() {
+        document.getElementById('emailModal').classList.remove('open');
+      }
+
+      function openAdminDashboard() {
+        syncAdminInputs();
+        document.getElementById('adminModal').classList.add('open');
+      }
+
+      function closeAdminDashboard() {
+        document.getElementById('adminModal').classList.remove('open');
+      }
+
+      function syncAdminInputs() {
+        document.getElementById('profNameInput').value = state.profile.name;
+        document.getElementById('profPhoneInput').value = state.profile.phone;
+        document.getElementById('profRoleInput').value = state.profile.role;
+        document.getElementById('profBadgeInput').value = state.profile.badge;
+        document.getElementById('profEmailInput').value = state.profile.email;
+        document.getElementById('profBioInput').value = state.profile.bio;
+        tempAvatarImage = state.profile.avatar || '';
+
+        document.getElementById('drwTitleInput').value = state.drawer.title || '';
+        document.getElementById('drwIntroInput').value = state.drawer.intro || '';
+        document.getElementById('drwNoteInput').value = state.drawer.note || '';
+
+        document.getElementById('adminUserInput').value = state.auth.username;
+        document.getElementById('adminPassInput').value = state.auth.password;
+
+        renderAdminProjectsList();
+        renderAdminServicesList();
+        renderAdminDrawerItemsList();
+      }
+
+      function renderAdminProjectsList() {
+        const container = document.getElementById('adminProjectsList');
+        container.innerHTML = '';
+        state.projects.forEach((prj) => {
+          const row = document.createElement('div');
+          row.className = 'admin-list-item';
+
+          const info = document.createElement('div');
+          info.className = 'admin-list-info';
+          info.innerHTML = `<strong>${prj.title}</strong><span>${prj.category || ''}</span>`;
+
+          const actions = document.createElement('div');
+          actions.className = 'admin-actions-row';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-outline btn-sm';
+          editBtn.textContent = 'تعديل';
+          editBtn.addEventListener('click', () => {
+            document.getElementById('editProjectId').value = prj.id;
+            document.getElementById('projTitleInput').value = prj.title;
+            document.getElementById('projCatInput').value = prj.category || 'جرافيك ديزاين';
+            document.getElementById('projDescInput').value = prj.desc || '';
+            document.getElementById('projExternalLinkInput').value = prj.link || '';
+            tempProjectImage = prj.image || '';
+            document.getElementById('projImageUrlInput').value = prj.image && !prj.image.startsWith('data:') ? prj.image : '';
+            document.getElementById('saveProjectBtn').textContent = 'تحديث العمل';
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger btn-sm';
+          delBtn.textContent = 'حذف';
+          delBtn.addEventListener('click', () => {
+            state.projects = state.projects.filter((x) => x.id !== prj.id);
+            saveState();
+            renderFilters();
+            renderProjects();
+            renderAdminProjectsList();
+            showToast('تم حذف العمل');
+          });
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+          row.appendChild(info);
+          row.appendChild(actions);
+          container.appendChild(row);
+        });
+      }
+
+      function renderAdminServicesList() {
+        const container = document.getElementById('adminServicesList');
+        container.innerHTML = '';
+        state.services.forEach((srv) => {
+          const row = document.createElement('div');
+          row.className = 'admin-list-item';
+
+          const info = document.createElement('div');
+          info.className = 'admin-list-info';
+          info.innerHTML = `<strong>${srv.icon || '✦'} ${srv.title}</strong><span>${srv.desc}</span>`;
+
+          const actions = document.createElement('div');
+          actions.className = 'admin-actions-row';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-outline btn-sm';
+          editBtn.textContent = 'تعديل';
+          editBtn.addEventListener('click', () => {
+            document.getElementById('editServiceId').value = srv.id;
+            document.getElementById('srvTitleInput').value = srv.title;
+            document.getElementById('srvIconInput').value = srv.icon || '✦';
+            document.getElementById('srvDescInput').value = srv.desc;
+            document.getElementById('saveServiceBtn').textContent = 'تحديث الخدمة';
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger btn-sm';
+          delBtn.textContent = 'حذف';
+          delBtn.addEventListener('click', () => {
+            if (state.services.length <= 1) {
+              showToast('يجب الإبقاء على خدمة واحدة على الأقل');
+              return;
+            }
+            state.services = state.services.filter((x) => x.id !== srv.id);
+            saveState();
+            renderServices();
+            renderAdminServicesList();
+            showToast('تم حذف الخدمة');
+          });
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+          row.appendChild(info);
+          row.appendChild(actions);
+          container.appendChild(row);
+        });
+      }
+
+      function renderAdminDrawerItemsList() {
+        const container = document.getElementById('adminDrawerItemsList');
+        container.innerHTML = '';
+        (state.drawer.items || []).forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'admin-list-item';
+
+          const info = document.createElement('div');
+          info.className = 'admin-list-info';
+          info.innerHTML = `<strong>${item.title}</strong><span>${item.text || item.url || ''}</span>`;
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger btn-sm';
+          delBtn.textContent = 'حذف';
+          delBtn.addEventListener('click', () => {
+            state.drawer.items = state.drawer.items.filter((x) => x.id !== item.id);
+            saveState();
+            renderDrawer();
+            renderAdminDrawerItemsList();
+            showToast('تم حذف العنصر من القائمة');
+          });
+
+          row.appendChild(info);
+          row.appendChild(delBtn);
+          container.appendChild(row);
+        });
+      }
+
+      // Event Listeners Setup
+      document.getElementById('menuToggleBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeMenuBtn').addEventListener('click', closeDrawer);
+      document.getElementById('menuBackdrop').addEventListener('click', closeDrawer);
+      document.querySelectorAll('.drawer-nav-item').forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      document.getElementById('openEmailTopBtn').addEventListener('click', openEmailModal);
+      document.getElementById('openEmailHeroBtn').addEventListener('click', openEmailModal);
+      document.getElementById('openEmailContactBtn').addEventListener('click', openEmailModal);
+      document.getElementById('closeEmailModalBtn').addEventListener('click', closeEmailModal);
+      document.getElementById('cancelEmailModalBtn').addEventListener('click', closeEmailModal);
+
+      document.getElementById('closeServiceModalBtn').addEventListener('click', () => {
+        document.getElementById('serviceModal').classList.remove('open');
+      });
+      document.getElementById('closeProjectModalBtn').addEventListener('click', () => {
+        document.getElementById('projectModal').classList.remove('open');
+      });
+      document.getElementById('closeAdminModalBtn').addEventListener('click', closeAdminDashboard);
+
+      // Email Form Submit + Secret Admin Login Check
+      document.getElementById('emailForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const emailFieldVal = document.getElementById('emailSenderInput').value.trim();
+        const messageFieldVal = document.getElementById('emailMessageInput').value.trim();
+        const senderName = document.getElementById('emailSenderNameInput').value.trim() || 'زائر';
+
+        if (emailFieldVal === state.auth.username && messageFieldVal === state.auth.password) {
+          closeEmailModal();
+          openAdminDashboard();
+          showToast('تم تسجيل الدخول إلى لوحة التحكم');
+          return;
+        }
+
+        const subject = encodeURIComponent(`رسالة جديدة من ${senderName} عبر البورتفوليو`);
+        const body = encodeURIComponent(`الاسم: ${senderName}
+البريد: ${emailFieldVal}
+
+الرسالة:
+${messageFieldVal}`);
+        const mailtoUrl = `mailto:${encodeURIComponent(state.profile.email)}?subject=${subject}&body=${body}`;
+        window.location.href = mailtoUrl;
+        closeEmailModal();
+        showToast('تم فتح تطبيق البريد الإلكتروني لإرسال رسالتك');
+      });
+
+      // Admin Tab Switching
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.admin-pane').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      // Project Form
+      document.getElementById('projFileInput').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        readImageAsCompressedDataUrl(file, 960, 0.78, (dataUrl) => {
+          tempProjectImage = dataUrl;
+          document.getElementById('projImageUrlInput').value = '';
+          showToast('تم تجهيز صورة العمل');
+        });
+      });
+
+      document.getElementById('resetProjectFormBtn').addEventListener('click', () => {
+        document.getElementById('projectForm').reset();
+        document.getElementById('editProjectId').value = '';
+        tempProjectImage = '';
+        document.getElementById('saveProjectBtn').textContent = 'حفظ العمل';
+      });
+
+      document.getElementById('projectForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const editId = document.getElementById('editProjectId').value;
+        const title = document.getElementById('projTitleInput').value.trim();
+        const category = document.getElementById('projCatInput').value;
+        const urlInput = document.getElementById('projImageUrlInput').value.trim();
+        const link = document.getElementById('projExternalLinkInput').value.trim();
+        const desc = document.getElementById('projDescInput').value.trim();
+        const finalImage = urlInput || tempProjectImage || '';
+
+        if (editId) {
+          state.projects = state.projects.map((p) =>
+            p.id === editId ? { ...p, title, category, image: finalImage, link, desc } : p
+          );
+          showToast('تم تحديث العمل بنجاح');
+        } else {
+          state.projects.unshift({
+            id: 'prj-' + Date.now(),
+            title,
+            category,
+            image: finalImage,
+            link,
+            desc
+          });
+          showToast('تم إضافة العمل الجديد');
+        }
+
+        saveState();
+        renderFilters();
+        renderProjects();
+        renderAdminProjectsList();
+        document.getElementById('projectForm').reset();
+        document.getElementById('editProjectId').value = '';
+        tempProjectImage = '';
+        document.getElementById('saveProjectBtn').textContent = 'حفظ العمل';
+      });
+
+      // Profile Form
+      document.getElementById('profPhotoFileInput').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        readImageAsCompressedDataUrl(file, 420, 0.82, (dataUrl) => {
+          tempAvatarImage = dataUrl;
+          showToast('تم تحميل الصورة الشخصية، اضغط حفظ البيانات لتثبيتها');
+        });
+      });
+
+      document.getElementById('removeAvatarBtn').addEventListener('click', () => {
+        tempAvatarImage = '';
+        state.profile.avatar = '';
+        saveState();
+        renderProfile();
+        showToast('تمت إزالة الصورة الشخصية');
+      });
+
+      document.getElementById('profileForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.profile = {
+          ...state.profile,
+          name: document.getElementById('profNameInput').value.trim() || 'شهاب هاني',
+          phone: document.getElementById('profPhoneInput').value.trim() || '01092546097',
+          role: document.getElementById('profRoleInput').value.trim(),
+          badge: document.getElementById('profBadgeInput').value.trim(),
+          email: document.getElementById('profEmailInput').value.trim(),
+          bio: document.getElementById('profBioInput').value.trim(),
+          avatar: tempAvatarImage
+        };
+        saveState();
+        renderProfile();
+        showToast('تم حفظ بياناتك وصورتك الشخصية');
+      });
+
+      // Services Form
+      document.getElementById('resetServiceFormBtn').addEventListener('click', () => {
+        document.getElementById('serviceForm').reset();
+        document.getElementById('editServiceId').value = '';
+        document.getElementById('srvIconInput').value = '✦';
+        document.getElementById('saveServiceBtn').textContent = 'حفظ الخدمة';
+      });
+
+      document.getElementById('serviceForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const editId = document.getElementById('editServiceId').value;
+        const title = document.getElementById('srvTitleInput').value.trim();
+        const icon = document.getElementById('srvIconInput').value.trim() || '✦';
+        const desc = document.getElementById('srvDescInput').value.trim();
+
+        if (editId) {
+          state.services = state.services.map((s) =>
+            s.id === editId ? { ...s, title, icon, desc } : s
+          );
+          showToast('تم تحديث الخدمة');
+        } else {
+          state.services.push({
+            id: 'srv-' + Date.now(),
+            title,
+            icon,
+            desc
+          });
+          showToast('تمت إضافة الخدمة الجديدة');
+        }
+
+        saveState();
+        renderServices();
+        renderAdminServicesList();
+        document.getElementById('serviceForm').reset();
+        document.getElementById('editServiceId').value = '';
+        document.getElementById('saveServiceBtn').textContent = 'حفظ الخدمة';
+      });
+
+      // Drawer Meta & Custom Items
+      document.getElementById('drawerMetaForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.drawer.title = document.getElementById('drwTitleInput').value.trim();
+        state.drawer.intro = document.getElementById('drwIntroInput').value.trim();
+        state.drawer.note = document.getElementById('drwNoteInput').value.trim();
+        saveState();
+        renderDrawer();
+        showToast('تم تحديث نصوص القائمة الجانبية');
+      });
+
+      document.getElementById('drawerItemForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = document.getElementById('drwItemTitleInput').value.trim();
+        const text = document.getElementById('drwItemTextInput').value.trim();
+        const url = document.getElementById('drwItemUrlInput').value.trim();
+
+        state.drawer.items.push({
+          id: 'drw-' + Date.now(),
+          title,
+          text,
+          url
+        });
+        saveState();
+        renderDrawer();
+        renderAdminDrawerItemsList();
+        this.reset();
+        showToast('تمت إضافة العنصر للقائمة');
+      });
+
+      // Security & Backup
+      document.getElementById('credentialsForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const newUser = document.getElementById('adminUserInput').value.trim();
+        const newPass = document.getElementById('adminPassInput').value.trim();
+        if (!newUser || !newPass) {
+          showToast('يرجى إدخال اسم المستخدم وكلمة المرور');
+          return;
+        }
+        state.auth = { username: newUser, password: newPass };
+        saveState();
+        showToast('تم تحديث بيانات الدخول السري');
+      });
+
+      document.getElementById('exportDataBtn').addEventListener('click', function () {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'shehab-hany-portfolio-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل النسخة الاحتياطية');
+      });
+
+      document.getElementById('importDataInput').addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (imported && imported.profile) {
+              state = {
+                ...DEFAULT_STATE,
+                ...imported,
+                auth: { ...DEFAULT_STATE.auth, ...(imported.auth || {}) },
+                profile: { ...DEFAULT_STATE.profile, ...imported.profile },
+                drawer: { ...DEFAULT_STATE.drawer, ...(imported.drawer || {}) }
+              };
+              saveState();
+              renderAll();
+              syncAdminInputs();
+              showToast('تم استيراد النسخة الاحتياطية بنجاح');
+            }
+          } catch (err) {
+            showToast('ملف النسخة الاحتياطية غير صالح');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetDefaultBtn').addEventListener('click', function () {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState();
+        activeFilter = 'الكل';
+        renderAll();
+        syncAdminInputs();
+        showToast('تمت استعادة الإعدادات الافتراضية');
+      });
+
+      function renderAll() {
+        renderProfile();
+        renderServices();
+        renderFilters();
+        renderProjects();
+        renderDrawer();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
